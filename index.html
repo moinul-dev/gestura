@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gestura — Scroll the web with your hand, in the air</title>
+<meta name="description" content="Gestura is a free AI air-scrolling web app by Moinul Studio. Open palm to scroll, pinch to drag, fist to lock — hand tracking runs 100% on your device, camera frames are never uploaded.">
+<link rel="canonical" href="https://gestura.moinulstudio.xyz/">
+<meta property="og:title" content="Gestura — AI Air Scrolling by Moinul Studio">
+<meta property="og:description" content="No mouse. No touch. Just your hand in the air. Free, on-device AI hand tracking in the browser.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gestura.moinulstudio.xyz/">
+<meta property="og:image" content="https://gestura.moinulstudio.xyz/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#17102b">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><i></i><i></i><i></i><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span></div>
+
+<header class="top">
+  <a class="brand" href="./" aria-label="Gestura home">
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6"/><path d="M24 34c-5 0-8-3.4-8-8.2V15a2.4 2.4 0 0 1 4.8 0V12a2.4 2.4 0 0 1 4.8 0v-1a2.4 2.4 0 0 1 4.8 0v3.4a2.4 2.4 0 0 1 4.8 1.2c.6 5.4-.6 11-3.4 14.6C29.6 33 27 34 24 34Z" fill="currentColor"/></svg>
+    <span>Gestura<small data-i18n="tagline">AI AIR SCROLLING</small></span>
+  </a>
+  <nav class="top-actions">
+    <button id="langBtn" class="chip" type="button" aria-label="Switch language">বাংলা</button>
+    <button id="themeBtn" class="chip" type="button" aria-label="Switch theme">☀</button>
+    <a class="chip hide-sm" href="https://github.com/moinul-dev/gestura" target="_blank" rel="noopener">GitHub ↗</a>
+  </nav>
+</header>
+
+<main class="layout">
+  <section class="hero">
+    <p class="eyebrow" data-i18n="eyebrow">✋ NO MOUSE · NO TOUCH · JUST AIR</p>
+    <h1 data-i18n-html="h1">Scroll with<br>your <em>hand</em>,<br>in the air.</h1>
+    <p class="lede" data-i18n="lede">Gestura watches your hand through your camera and turns gestures into scrolling. The AI runs entirely on your device — camera frames are never uploaded, stored, or sent anywhere.</p>
+    <div class="cta-row">
+      <button id="startCam" class="btn primary" type="button" data-i18n="startCam">▶ Start camera</button>
+      <button id="startDemo" class="btn ghost" type="button" data-i18n="startDemo">Try without camera</button>
+    </div>
+    <p id="status" class="status" role="status" aria-live="polite" data-i18n="statusIdle">Camera is off. Nothing is being recorded.</p>
+
+    <div class="gesture-cards" id="gestureCards">
+      <article data-g="palm"><span class="g-ico">🖐</span><h3 data-i18n="gPalm">Open palm</h3><p data-i18n="gPalmD">Move up / down to scroll. Further from centre = faster.</p></article>
+      <article data-g="pinch"><span class="g-ico">🤏</span><h3 data-i18n="gPinch">Pinch &amp; hold</h3><p data-i18n="gPinchD">Grab the page and drag it, like holding paper.</p></article>
+      <article data-g="fist"><span class="g-ico">✊</span><h3 data-i18n="gFist">Fist · hold</h3><p data-i18n="gFistD">Lock / unlock scrolling so you can rest your hand.</p></article>
+      <article data-g="peace"><span class="g-ico">✌</span><h3 data-i18n="gPeace">Two fingers</h3><p data-i18n="gPeaceD">Swipe up / down to jump to the next / previous section.</p></article>
+    </div>
+
+    <details class="panel" open>
+      <summary data-i18n="controls">Controls &amp; calibration</summary>
+      <div class="ctl-grid">
+        <label><span data-i18n="sensitivity">Sensitivity</span><input id="sensitivity" type="range" min="0.4" max="2.2" step="0.1" value="1"><b id="sensitivityV">1.0×</b></label>
+        <label><span data-i18n="speed">Scroll speed</span><input id="speed" type="range" min="900" max="5200" step="100" value="2600"><b id="speedV">2600</b></label>
+        <label class="check"><input id="invert" type="checkbox"><span data-i18n="invert">Invert direction</span></label>
+        <label class="check"><input id="mirror" type="checkbox" checked><span data-i18n="mirror">Mirror camera</span></label>
+        <label><span data-i18n="quality">Quality (old laptops: Lite)</span>
+          <select id="quality"><option value="lite" data-i18n="qLite">Lite · 320×240 · fastest</option><option value="balanced" selected data-i18n="qBal">Balanced · 640×480</option></select></label>
+        <button id="calibrate" class="btn small" type="button" data-i18n="calibrate">◎ Calibrate centre</button>
+      </div>
+      <p class="hint" data-i18n="calibHint">Hold your open palm where it feels natural, then tap Calibrate. That spot becomes “stop”.</p>
+    </details>
+  </section>
+
+  <section class="stage-wrap" aria-label="Demo stage">
+    <div class="stage-bar">
+      <div class="modes" role="tablist" aria-label="Demo mode">
+        <button role="tab" aria-selected="true" data-mode="read" class="on" data-i18n="mRead">📖 Reading</button>
+        <button role="tab" aria-selected="false" data-mode="slides" data-i18n="mSlides">🖥 Slides</button>
+        <button role="tab" aria-selected="false" data-mode="gallery" data-i18n="mGallery">🖼 Gallery</button>
+      </div>
+      <div class="hud-read" aria-live="off">
+        <span id="gestureLabel" class="glabel">—</span>
+        <span id="fps" title="AI frames per second">0 fps</span>
+        <span id="lockBadge" class="lock hidden" data-i18n="locked">🔒 LOCKED</span>
+      </div>
+    </div>
+    <div class="velocity" aria-hidden="true"><span id="velFill"></span><i></i></div>
+
+    <div id="stage" class="stage" tabindex="0" aria-label="Scrollable demo content. Use arrow keys if you prefer.">
+      <div class="mode-pane" data-pane="read">
+        <article class="read">
+          <p class="kicker">CHAPTER ONE</p><h2>The page that listens to your hand</h2>
+          <p>Imagine reading a long article while cooking, presenting slides from across the room, or browsing with hands that cannot comfortably hold a mouse. Air scrolling turns a plain webcam into an input device: the camera sees, an on-device AI model finds twenty-one points on your hand, and simple geometry turns those points into motion.</p>
+          <p>Gestura is built around three honest ideas. First, privacy: every frame is processed in your browser and thrown away — there is no server to upload to. Second, lightness: the model is small, the camera resolution is modest, and inference is throttled so an older laptop can keep up. Third, calm controls: a dead zone around your calibrated centre means your hand can tremble a little without the page jumping around.</p>
+          <h3>How the gestures work</h3>
+          <p>An open palm is the throttle. Raise it above your centre and the page glides one way; lower it and the page returns. The further you move, the faster it travels, with a gentle curve so small movements stay precise. A pinch — thumb meeting index finger — grabs the page itself, so you can drag it exactly where you want, then let go.</p>
+          <p>A held fist locks everything. That matters more than it sounds: without a lock, reaching for your tea becomes an accidental scroll to the bottom of the internet. Two raised fingers become a section jump, the gesture equivalent of pressing “next slide”.</p>
+          <h3>Why on-device AI matters</h3>
+          <p>Hand tracking used to need a server farm or a special sensor. Now a model of a few megabytes runs in a browser tab, free, with no account and no API key. That is the real story of this project: the same technology behind big-company gesture interfaces, rebuilt as a free web page anyone can open.</p>
+          <p>Try it in the other modes above. Slides mode is made for presenting — two-finger swipes move between sections. Gallery mode shows how the same palm throttle feels on a grid of cards. And if you have no camera, the demo mode lets your mouse or finger play the role of the hand, so you can feel the scrolling physics before granting any permission.</p>
+          <h3>Built in public</h3>
+          <p>Gestura is Moinul Studio's first AI air-scrolling project, built and shipped in public. The code is open on GitHub, the hosting is free, and the whole experience costs exactly zero to run — for the maker and for you.</p>
+          <p class="end">— End of chapter. Fist to lock, palm to fly back up. ✋</p>
+        </article>
+      </div>
+      <div class="mode-pane hidden" data-pane="slides">
+        <section class="slide s1"><p>01</p><h2>Gestura</h2><span>AI air scrolling, in your browser</span></section>
+        <section class="slide s2"><p>02</p><h2>No mouse.<br>No touch.</h2><span>Your hand is the controller</span></section>
+        <section class="slide s3"><p>03</p><h2>100% on-device</h2><span>Camera frames never leave this tab</span></section>
+        <section class="slide s4"><p>04</p><h2>Free forever</h2><span>No account · No API key · Open source</span></section>
+        <section class="slide s5"><p>05</p><h2>Thank you ✋</h2><span>Built by Moinul Studio · moinulstudio.xyz</span></section>
+      </div>
+      <div class="mode-pane hidden" data-pane="gallery">
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </div>
+
+    <div id="demoPad" class="demo-pad hidden">
+      <div class="demo-head"><b data-i18n="demoTitle">Virtual hand demo</b><span data-i18n="demoHint">Move your mouse / finger in the pad = your hand. Pick a pose:</span></div>
+      <canvas id="demoCanvas" width="640" height="300" aria-label="Virtual hand pad"></canvas>
+      <div class="pose-row" role="group" aria-label="Demo pose">
+        <button data-pose="palm" class="on">🖐 <span data-i18n="gPalm">Open palm</span></button>
+        <button data-pose="pinch">🤏 <span data-i18n="gPinch">Pinch &amp; hold</span></button>
+        <button data-pose="fist">✊ <span data-i18n="gFist">Fist · hold</span></button>
+        <button data-pose="peace">✌ <span data-i18n="gPeace">Two fingers</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div id="camHud" class="cam-hud hidden">
+  <video id="video" playsinline muted></video>
+  <canvas id="overlay" width="640" height="480"></canvas>
+  <div class="cam-meta"><span id="camGesture">—</span><button id="stopCam" type="button" data-i18n="stop">Stop</button></div>
+  <div id="holdRing" class="hold-ring" aria-hidden="true"></div>
+</div>
+
+<footer>
+  <p><b>Gestura</b> · <span data-i18n="foot1">Built by</span> <a href="https://moinulstudio.xyz" target="_blank" rel="noopener">Moinul Studio</a> · <a href="https://github.com/moinul-dev/gestura" target="_blank" rel="noopener">GitHub</a></p>
+  <p class="fine" data-i18n="foot2">Privacy: hand tracking runs on your device with MediaPipe. No frames, images, or data are uploaded. Keyboard: ↑ ↓ scroll · PgUp/PgDn sections · L lock.</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>

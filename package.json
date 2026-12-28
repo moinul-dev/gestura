@@ -1,0 +1,1 @@
+{"name":"gestura","version":"1.0.0","private":true,"type":"module","description":"Gestura — AI air scrolling in the browser, on-device, free. By Moinul Studio.","scripts":{"test":"node --test tests/gesture.test.js","serve":"python3 -m http.server 8791"},"license":"MIT"}

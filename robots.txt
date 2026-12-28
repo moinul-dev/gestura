@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://gestura.moinulstudio.xyz/sitemap.xml
