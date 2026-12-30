@@ -83,3 +83,5 @@ footer a{color:var(--mint);font-weight:800}.fine{font-size:13px;line-height:1.6;
 @media(max-width:900px){.layout{grid-template-columns:1fr}.stage-wrap{position:static}.stage{height:56vh}.hide-sm{display:none}h1{font-size:52px}}
 @media(max-width:480px){.gesture-cards{grid-template-columns:1fr 1fr}.modes button{padding:8px 10px;font-size:14px}.stage{height:52vh}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+.contact-btns{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 4px}.contact-btns a{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
